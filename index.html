@@ -82,19 +82,20 @@
     <div class="skater" id="skater">
       <svg viewBox="0 0 120 130" aria-hidden="true">
         <g id="sk-rider">
-          <circle class="sk-fill" cx="56" cy="26" r="8"/>                <!-- head, leaning in -->
-          <path class="sk-line" d="M56 34 Q60 48 62 60"/>                 <!-- torso, forward lean -->
-          <path class="sk-line" d="M58 42 Q50 50 43 53"/>                 <!-- back arm, low for balance -->
-          <path class="sk-line" d="M59 44 Q70 42 80 38"/>                 <!-- front arm, out ahead -->
-          <path class="sk-line" d="M62 60 L53 76 L49 94"/>                <!-- back leg, bent knee -->
-          <path class="sk-line" d="M62 60 L72 76 L75 94"/>                <!-- front leg, bent knee -->
+          <!-- solid silhouette: chunky rounded limbs + filled body/head -->
+          <circle class="sk-fill" cx="57" cy="19" r="9"/>                       <!-- head -->
+          <path class="sk-line" style="stroke-width:18" d="M57 28 L61 55"/>      <!-- torso (fat) -->
+          <path class="sk-line" style="stroke-width:9"  d="M59 37 Q50 47 42 50"/><!-- back arm -->
+          <path class="sk-line" style="stroke-width:9"  d="M60 38 Q71 40 82 36"/><!-- front arm reaching -->
+          <path class="sk-line" style="stroke-width:12" d="M60 54 L52 74 L48 93"/><!-- back leg, bent -->
+          <path class="sk-line" style="stroke-width:12" d="M62 54 L73 73 L77 93"/><!-- front leg, bent -->
         </g>
         <g id="sk-board">
-          <rect class="sk-fill" x="34" y="97" width="52" height="6" rx="3"/>
-          <path class="sk-line" style="stroke-width:3" d="M35 99 q-7 -5 -3 -13"/>
-          <path class="sk-line" style="stroke-width:3" d="M85 99 q7 -5 3 -13"/>
-          <g class="sk-wheel"><circle class="sk-fill" cx="45" cy="107" r="4.2"/><path style="stroke:#0a0a0a;stroke-width:2;fill:none" d="M45 103.5 L45 110.5"/></g>
-          <g class="sk-wheel"><circle class="sk-fill" cx="75" cy="107" r="4.2"/><path style="stroke:#0a0a0a;stroke-width:2;fill:none" d="M75 103.5 L75 110.5"/></g>
+          <rect class="sk-fill" x="32" y="96" width="56" height="7" rx="3.5"/>  <!-- deck -->
+          <path class="sk-line" style="stroke-width:5" d="M34 99 q-8 -6 -3 -15"/><!-- nose kick -->
+          <path class="sk-line" style="stroke-width:5" d="M86 99 q8 -6 3 -15"/> <!-- tail kick -->
+          <g class="sk-wheel"><circle class="sk-fill" cx="44" cy="107" r="5"/></g>
+          <g class="sk-wheel"><circle class="sk-fill" cx="76" cy="107" r="5"/></g>
         </g>
       </svg>
     </div>
@@ -151,15 +152,40 @@
   </div>
 </section>
 
+<!-- ===================== SOCIAL PROOF ===================== -->
+<section class="section proof" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Word on the <span class="em">street</span></h2>
+      <p class="sub">Placeholder quotes — swap for real customer hype after Drop 001 (edit in index.html).</p>
+    </div>
+    <div class="proof-grid">
+      <figure class="quote">
+        <blockquote>“Heavyweight, boxy, and the crown hits different in person. Only tee I reach for now.”</blockquote>
+        <figcaption>— early supporter</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“30THIRTY feels like the culture — not a logo slapped on a blank. Real ones know.”</blockquote>
+        <figcaption>— the movement</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“‘Earn Your Crown’ isn't a slogan, it's the whole energy. Day-one till it's over.”</blockquote>
+        <figcaption>— day-one</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== NEWSLETTER ===================== -->
 <section class="section news" id="join">
   <div class="wrap">
     <h2>Don't miss the next drop</h2>
     <p>Drops sell out fast. Get first access + early codes.</p>
-    <form id="signup">
-      <input type="email" placeholder="your@email.com" required>
+    <form id="signup" novalidate>
+      <input type="email" id="signupEmail" placeholder="your@email.com" autocomplete="email" required>
       <button class="btn btn-pink" type="submit">Join the list</button>
     </form>
+    <p class="form-msg" id="signupMsg" role="status" aria-live="polite"></p>
   </div>
 </section>
 

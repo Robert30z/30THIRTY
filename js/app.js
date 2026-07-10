@@ -198,10 +198,27 @@
   $("#navLinks").querySelectorAll("a").forEach((a) =>
     a.addEventListener("click", () => $("#navLinks").classList.remove("open"))
   );
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setMsg(kind, text) {
+    const m = $("#signupMsg");
+    if (!m) return;
+    m.className = "form-msg " + kind;   // kind = "ok" | "err"
+    m.textContent = text;
+  }
   $("#signup").addEventListener("submit", (e) => {
     e.preventDefault();
-    const email = e.target.querySelector("input").value.trim();
-    if (!email) return;
+    const input = $("#signupEmail");
+    const email = input.value.trim();
+    // real client-side validation
+    if (!email) {
+      input.classList.add("invalid"); setMsg("err", "Drop your email so we can hit you when it lands.");
+      input.focus(); return;
+    }
+    if (!EMAIL_RE.test(email)) {
+      input.classList.add("invalid"); setMsg("err", "That email doesn't look right — check it and try again.");
+      input.focus(); return;
+    }
+    input.classList.remove("invalid");
     if (STORE.signupEndpoint) {
       // send to Formspree (or any POST endpoint)
       fetch(STORE.signupEndpoint, {
@@ -209,15 +226,21 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ email, list: "30THIRTY early access" }),
       }).catch(() => {});
+      setMsg("ok", "You're on the list 👑 Watch your inbox — Drop 001 hits there first.");
       toast("You're on the list 🤝");
     } else {
       // fallback: no signups lost — opens an email to the brand owner
       window.location.href =
         `mailto:${STORE.email}?subject=${encodeURIComponent("Add me to the 30THIRTY list")}` +
         `&body=${encodeURIComponent("Add this email to the early-access list: " + email)}`;
+      setMsg("ok", "Almost there — send that email to lock in your spot.");
       toast("Opening email to confirm…");
     }
     e.target.reset();
+  });
+  // clear the error state as soon as they start fixing it
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "signupEmail") { e.target.classList.remove("invalid"); }
   });
 
   // socials + footer

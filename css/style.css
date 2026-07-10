@@ -222,6 +222,26 @@ header{
   font-family:var(--display);color:#333;font-size:30px}
 .look div:nth-child(2){margin-top:26px}
 
+/* ---------- social proof ---------- */
+.proof{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{background:var(--card);border:1px solid var(--line);padding:30px 26px;position:relative;
+  transition:border-color .2s,transform .18s}
+.quote:hover{border-color:var(--spray);transform:translateY(-4px)}
+.quote::before{content:"\201C";position:absolute;top:6px;left:16px;font-family:var(--display);
+  font-size:70px;color:var(--spray);opacity:.22;line-height:1}
+.quote blockquote{position:relative;z-index:1;font-size:16px;line-height:1.55;color:var(--ink);
+  margin-bottom:16px}
+.quote figcaption{color:var(--spray);font-weight:700;font-size:12px;letter-spacing:2px;
+  text-transform:uppercase}
+
+/* ---------- form validation feedback ---------- */
+.form-msg{max-width:460px;margin:14px auto 0;font-size:13px;font-weight:600;min-height:18px;
+  letter-spacing:.3px}
+.form-msg.ok{color:var(--spray)}
+.form-msg.err{color:var(--pink)}
+.news input.invalid{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,45,111,.18)}
+
 /* ---------- newsletter ---------- */
 .news{text-align:center}
 .news h2{font-family:var(--display);font-size:clamp(30px,6vw,56px);
@@ -286,6 +306,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 30px;margin-top:40px}
 @media(max-width:900px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .about .wrap{grid-template-columns:1fr;gap:30px}
+  .proof-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .nav-links{display:none}
