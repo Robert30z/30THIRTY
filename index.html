@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30THIRTY — Streetwear</title>
+<meta name="description" content="30THIRTY — skate & graffiti-inspired streetwear. Heavyweight tees, hoodies, decks and more.">
+<meta name="theme-color" content="#0a0a0a">
+<!-- open graph -->
+<meta property="og:title" content="30THIRTY">
+<meta property="og:description" content="Skate & graffiti-inspired streetwear. Wear the crown.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" id="brandLogo">
+      <!-- logo image loads if assets/logo.png exists; otherwise text mark shows -->
+      <img src="assets/logo.png" alt="30THIRTY" onerror="this.style.display='none';document.getElementById('textMark').style.display='inline-block'">
+      <span class="mark" id="textMark" style="display:none">30<span style="color:#000">THIRTY</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#join">Join</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+        🛒<span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Skate · Graffiti · Streetwear</p>
+    <h1><span class="fill">WEAR</span><br><span class="out">THE CROWN</span></h1>
+    <p class="lede">30THIRTY is built in the street and on the board. Heavyweight fits, spray-can graphics, made to get worn in — not framed.</p>
+    <div class="hero-cta">
+      <a href="#join" class="btn btn-primary">Get early access →</a>
+      <a href="#about" class="btn btn-ghost">Our story</a>
+    </div>
+  </div>
+</section>
+
+<!-- marquee -->
+<div class="tape" aria-hidden="true">
+  <div class="track">
+    <span>DROP 001 LOADING</span><span>COMING SOON</span><span>LIMITED RUNS</span>
+    <span>WEAR THE CROWN</span><span>DROP 001 LOADING</span><span>COMING SOON</span>
+    <span>LIMITED RUNS</span><span>WEAR THE CROWN</span>
+  </div>
+</div>
+
+<!-- ===================== SHOP ===================== -->
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The <span class="em">Drop</span></h2>
+      <p class="sub">Limited runs. When it's gone, it's gone. Pick your size and cop.</p>
+    </div>
+    <div class="grid" id="productGrid"><!-- products injected by js --></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about section" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Born in the <span class="spray">streets.</span></h2>
+      <p>30THIRTY started with a spray can and a skateboard. No polish, no rules — just the culture we grew up in, printed on heavyweight cotton.</p>
+      <p>Every piece is a limited run. We drop, it sells, we move to the next. You're not buying a shirt — you're claiming the crown.</p>
+      <a href="#shop" class="btn btn-primary" style="margin-top:12px">See the drop →</a>
+    </div>
+    <div class="look">
+      <div>30</div>
+      <div>THIRTY</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOOKBOOK ===================== -->
+<section class="section" id="lookbook">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Look<span class="em">book</span></h2>
+      <p class="sub">Shot in the wild. Swap these tiles for your real campaign photos in <code>assets/</code>.</p>
+    </div>
+    <div class="look" style="grid-template-columns:repeat(4,1fr)">
+      <div>★</div><div>30</div><div>✦</div><div>THIRTY</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="section news" id="join">
+  <div class="wrap">
+    <h2>Don't miss the next drop</h2>
+    <p>Drops sell out fast. Get first access + early codes.</p>
+    <form id="signup">
+      <input type="email" placeholder="your@email.com" required>
+      <button class="btn btn-pink" type="submit">Join the list</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="logo">
+        <img src="assets/logo.png" alt="30THIRTY" style="height:40px" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+        <span class="mark" style="display:none">30<span style="color:#000">THIRTY</span></span>
+      </div>
+      <div class="socials" id="socialLinks"></div>
+    </div>
+    <p class="copy">© <span id="year"></span> 30THIRTY. All rights reserved. · Wear the crown.</p>
+  </div>
+</footer>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button id="cartClose" aria-label="Close">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="btn btn-primary" id="checkoutBtn">Checkout →</button>
+    <p class="note">Secure checkout via Stripe. Shipping calculated at checkout.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
