@@ -65,53 +65,6 @@
   </div>
 </div>
 
-<!-- ===================== SKATE STAGE (scroll to land) ===================== -->
-<section class="skate-stage" id="skateStage" aria-label="Skate the drop">
-  <div class="skate-scene" id="skateScene">
-    <div class="scene-title">30THIRTY · KICKFLIP THE DROP</div>
-
-    <!-- scene geometry: ledge → stairs → ground (gold line art) -->
-    <div class="geo ledge"></div>
-    <div class="geo step" style="left:40%;width:6%;top:52%;bottom:0"></div>
-    <div class="geo step" style="left:45.5%;width:6%;top:57%;bottom:0"></div>
-    <div class="geo step" style="left:51%;width:6%;top:62%;bottom:0"></div>
-    <div class="geo step" style="left:56.5%;width:6%;top:67%;bottom:0"></div>
-    <div class="geo ground"></div>
-
-    <!-- the skater (gold line-art silhouette) -->
-    <div class="skater" id="skater">
-      <svg viewBox="0 0 120 130" aria-hidden="true">
-        <g id="sk-rider">
-          <!-- solid silhouette: chunky rounded limbs + filled body/head -->
-          <circle class="sk-fill" cx="57" cy="19" r="9"/>                       <!-- head -->
-          <path class="sk-line" style="stroke-width:18" d="M57 28 L61 55"/>      <!-- torso (fat) -->
-          <path class="sk-line" style="stroke-width:9"  d="M59 37 Q50 47 42 50"/><!-- back arm -->
-          <path class="sk-line" style="stroke-width:9"  d="M60 38 Q71 40 82 36"/><!-- front arm reaching -->
-          <path class="sk-line" style="stroke-width:12" d="M60 54 L52 74 L48 93"/><!-- back leg, bent -->
-          <path class="sk-line" style="stroke-width:12" d="M62 54 L73 73 L77 93"/><!-- front leg, bent -->
-        </g>
-        <g id="sk-board">
-          <rect class="sk-fill" x="32" y="96" width="56" height="7" rx="3.5"/>  <!-- deck -->
-          <path class="sk-line" style="stroke-width:5" d="M34 99 q-8 -6 -3 -15"/><!-- nose kick -->
-          <path class="sk-line" style="stroke-width:5" d="M86 99 q8 -6 3 -15"/> <!-- tail kick -->
-          <g class="sk-wheel"><circle class="sk-fill" cx="44" cy="107" r="5"/></g>
-          <g class="sk-wheel"><circle class="sk-fill" cx="76" cy="107" r="5"/></g>
-        </g>
-      </svg>
-    </div>
-
-    <!-- revealed the moment he lands -->
-    <div class="sk-reveal" id="skReveal">
-      <div class="land">✦ Landed it ✦</div>
-      <h2>DROP <span class="g">001</span></h2>
-      <p>Heavyweight tees. Earn Your Crown. The first run drops soon — get on the list before it's gone.</p>
-      <a href="#join" class="btn btn-primary">Get early access →</a>
-    </div>
-
-    <div class="sk-hint" id="skHint">Scroll to drop<span>↓</span></div>
-  </div>
-</section>
-
 <!-- ===================== SHOP ===================== -->
 <section class="section" id="shop">
   <div class="wrap">
@@ -222,6 +175,5 @@
 
 <script src="js/products.js"></script>
 <script src="js/app.js"></script>
-<script src="js/skate.js"></script>
 </body>
 </html>

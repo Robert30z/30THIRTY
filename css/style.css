@@ -88,64 +88,6 @@ header{
 .tape span::after{content:"✦";margin-left:40px;color:#000}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ================= SKATE STAGE (scroll-to-land reveal) ================= */
-.skate-stage{position:relative;height:300vh;background:
-  linear-gradient(180deg,var(--bg),#0c0c0c 40%,var(--bg));z-index:2}
-.skate-scene{position:sticky;top:0;height:100vh;overflow:hidden}
-.skate-scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(760px 400px at 50% 14%,rgba(230,192,76,.12),transparent 66%)}
-.scene-title{position:absolute;top:7%;left:0;right:0;text-align:center;z-index:2;
-  font-family:var(--display);text-transform:uppercase;color:var(--muted);
-  letter-spacing:7px;font-size:12px}
-
-/* scene geometry (gold line art) */
-.geo{position:absolute;pointer-events:none;z-index:2}
-.ledge{left:0;width:40%;top:52%;bottom:0;border-top:2px solid var(--spray);
-  background:linear-gradient(180deg,rgba(230,192,76,.06),transparent 42%)}
-.ground{left:62%;right:0;top:72%;bottom:0;border-top:2px solid var(--spray);
-  background:linear-gradient(180deg,rgba(230,192,76,.06),transparent 42%)}
-.step{border-top:2px solid var(--spray);border-left:2px solid rgba(230,192,76,.45);
-  background:rgba(230,192,76,.04)}
-
-/* skater */
-.skater{position:absolute;top:0;left:0;width:120px;height:130px;z-index:3;
-  will-change:transform;filter:drop-shadow(0 8px 16px rgba(230,192,76,.28))}
-.skater svg{width:100%;height:100%;overflow:visible}
-.sk-line{fill:none;stroke:var(--spray);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.sk-fill{fill:var(--spray)}
-#sk-board{transform-box:fill-box;transform-origin:center}
-#sk-rider{transform-box:fill-box;transform-origin:50% 92%}
-.sk-wheel{transform-box:fill-box;transform-origin:center}
-
-/* reveal on landing */
-.sk-reveal{position:absolute;left:50%;top:50%;z-index:4;text-align:center;
-  width:min(90%,540px);opacity:0;pointer-events:none;
-  transform:translate(-50%,-42%) scale(.92);
-  transition:opacity .5s ease, transform .5s cubic-bezier(.2,.9,.3,1.2)}
-.sk-reveal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-52%) scale(1)}
-.sk-reveal .land{color:var(--spray);font-weight:700;letter-spacing:5px;
-  text-transform:uppercase;font-size:12px;margin-bottom:12px}
-.sk-reveal h2{font-family:var(--display);font-size:clamp(46px,10vw,104px);
-  text-transform:uppercase;line-height:.82}
-.sk-reveal h2 .g{color:var(--spray)}
-.sk-reveal p{color:var(--muted);margin:14px auto 22px;max-width:400px;font-size:15px}
-
-.sk-hint{position:absolute;bottom:6%;left:0;right:0;text-align:center;z-index:2;
-  color:var(--muted);font-size:11px;letter-spacing:4px;text-transform:uppercase}
-.sk-hint span{display:block;font-size:20px;margin-top:8px;color:var(--spray);
-  animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-
-@media(max-width:640px){
-  .skate-stage{height:240vh}
-  .skater{width:92px;height:100px}
-}
-@media(prefers-reduced-motion:reduce){
-  .skate-stage{height:auto;min-height:100vh}
-  .skate-scene{position:relative}
-  .sk-hint{display:none}
-}
-
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;
   font-family:var(--body);font-weight:700;text-transform:uppercase;
