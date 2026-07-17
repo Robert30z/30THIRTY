@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crown Room — 30THIRTY</title>
+<meta name="description" content="Drop 001. Earn Your Crown. An interactive 3D piece by 30THIRTY.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --gold:#e6c04c; --black:#0a0a0a; --bone:#e8e2d4; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--black)}
+  body{font-family:'Space Grotesk',Arial,sans-serif;color:#fff}
+  #stage{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}
+  #stage.dragging{cursor:grabbing}
+
+  .topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 22px;z-index:10;pointer-events:none}
+  .topbar a{pointer-events:auto;color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:14px}
+  .topbar .back:hover{color:#fff}
+  .room-label{color:#666;font-size:11px;letter-spacing:.35em;text-transform:uppercase}
+
+  .overlay{position:fixed;left:0;right:0;bottom:0;z-index:10;text-align:center;
+    padding:0 18px calc(26px + env(safe-area-inset-bottom));pointer-events:none}
+  .overlay h1{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,9vw,96px);line-height:.95;
+    color:var(--gold);letter-spacing:.01em;text-transform:uppercase;
+    text-shadow:0 0 60px rgba(230,192,76,.25)}
+  .overlay .sub{margin-top:10px;color:#9a9a9a;font-size:clamp(12px,1.6vw,15px);letter-spacing:.22em;text-transform:uppercase}
+  .cta{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{pointer-events:auto;display:inline-block;padding:12px 26px;font-weight:700;font-size:14px;letter-spacing:.06em;
+    text-decoration:none;border:1px solid var(--gold);transition:all .2s}
+  .btn-primary{background:var(--gold);color:#111}
+  .btn-primary:hover{background:#f4d475}
+  .btn-ghost{color:var(--gold)}
+  .btn-ghost:hover{background:rgba(230,192,76,.12)}
+
+  .finishes{margin-top:20px;display:flex;gap:14px;justify-content:center;align-items:center}
+  .finishes span{color:#666;font-size:10px;letter-spacing:.25em;text-transform:uppercase;margin-right:2px}
+  .chip{pointer-events:auto;width:26px;height:26px;border-radius:50%;border:2px solid #333;cursor:pointer;
+    transition:transform .15s,border-color .15s;background:#000}
+  .chip:hover{transform:scale(1.15)}
+  .chip.on{border-color:var(--gold);transform:scale(1.2)}
+  .chip.gold{background:linear-gradient(135deg,#f4d475,#b98f24)}
+  .chip.blackout{background:linear-gradient(135deg,#2a2a2a,#050505)}
+  .chip.bone{background:linear-gradient(135deg,#f5f0e4,#cfc7b2)}
+
+  .hint{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9;color:#777;
+    font-size:12px;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;
+    opacity:0;animation:hintIn 1.2s 1.4s forwards;transition:opacity .6s}
+  .hint.gone{opacity:0 !important}
+  @keyframes hintIn{to{opacity:.85}}
+
+  .fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px}
+  .fallback img{width:180px;filter:drop-shadow(0 0 40px rgba(230,192,76,.4))}
+  html.no3d #stage,html.no3d .hint{display:none}
+  html.no3d .fallback{display:grid}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div class="topbar">
+  <a class="back" href="index.html">← 30THIRTY</a>
+  <div class="room-label">The Crown Room</div>
+</div>
+
+<div class="hint" id="hint">drag to spin</div>
+
+<div class="overlay">
+  <h1>Earn Your Crown</h1>
+  <div class="sub">Drop 001 · Bayamón PR · se gana, no se regala</div>
+  <div class="cta">
+    <a class="btn btn-primary" href="index.html#join">Get early access →</a>
+    <a class="btn btn-ghost" href="index.html#shop">See the drop</a>
+  </div>
+</div>
+
+<div class="fallback">
+  <div>
+    <img src="assets/logo.png" alt="30THIRTY crown">
+    <h1 style="font-family:Anton;color:var(--gold);margin-top:18px">EARN YOUR CROWN</h1>
+    <p style="color:#888;margin-top:8px">Your browser can't render the 3D room — the crown still fits.</p>
+    <p style="margin-top:16px"><a class="btn btn-primary" href="index.html">Back to 30THIRTY</a></p>
+  </div>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/crown3d.js"></script>
+</body>
+</html>
