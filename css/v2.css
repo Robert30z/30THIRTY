@@ -1,0 +1,98 @@
+/* ============================================================
+   30THIRTY v2 — "built on the Crown Room"
+   Loads AFTER style.css. References: SLS (poster type / ticker),
+   Spitfire (logo wallpaper), Independent (sticker slaps).
+   ============================================================ */
+:root{ --gold:#e6c04c; --gold-dk:#b98f24; --ink:#0a0a0a; }
+
+/* ---------- top ticker (SLS / Indy announcement bar) ---------- */
+.ticker{background:var(--gold);color:#111;overflow:hidden;white-space:nowrap;
+  font-family:Anton,Impact,sans-serif;font-size:14px;letter-spacing:.14em;
+  text-transform:uppercase;user-select:none}
+.ticker .tk{display:inline-block;padding:8px 0;animation:tk 22s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- 3D hero ---------- */
+.hero3d{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink)}
+.hero3d #stage{position:absolute;inset:0;width:100%;height:100%;z-index:2;
+  touch-action:pan-y;cursor:grab;display:block}
+.hero3d #stage.dragging{cursor:grabbing}
+.h3d-kicker{position:absolute;top:86px;left:0;right:0;text-align:center;z-index:3;
+  color:#8d8d8d;font-size:12px;letter-spacing:.4em;text-transform:uppercase;pointer-events:none}
+.h3d-kicker .jp{color:var(--gold);letter-spacing:.2em}
+/* big title lives BEHIND the crown (SLS poster layering) */
+.h3d-bottom{position:absolute;left:0;right:0;bottom:96px;z-index:1;text-align:center;
+  padding:0 8px;pointer-events:none}
+.h3d-title{font-family:Anton,Impact,sans-serif;color:var(--gold);
+  font-size:clamp(64px,17vw,240px);line-height:.85;letter-spacing:.01em;margin:0;
+  text-shadow:0 0 80px rgba(230,192,76,.28)}
+/* sub + buttons in front, at the very bottom */
+.h3d-cta{position:absolute;left:0;right:0;bottom:0;z-index:4;text-align:center;
+  padding:0 16px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
+.h3d-sub{color:#9a9a9a;font-size:clamp(11px,1.5vw,15px);
+  letter-spacing:.28em;text-transform:uppercase}
+.h3d-btns{margin-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.h3d-btns .btn{pointer-events:auto}
+@media(max-width:700px){
+  .h3d-bottom{bottom:185px}
+  .h3d-title{font-size:56px}
+  .h3d-kicker{top:112px;font-size:10px;letter-spacing:.28em;padding:0 10px}
+}
+.h3d-hint{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  color:#777;font-size:11px;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;
+  opacity:0;animation:h3dHint 1.2s 1.6s forwards;transition:opacity .6s}
+.h3d-hint.gone{opacity:0 !important}
+@keyframes h3dHint{to{opacity:.8}}
+
+/* header floats transparent over the hero */
+header{position:absolute;top:37px;left:0;right:0;background:transparent;
+  border-bottom:0;z-index:20}
+body{padding-top:0}
+
+/* ---------- Spitfire-style crown wallpaper band ---------- */
+.wallband{position:relative;background:var(--ink);overflow:hidden;
+  padding:110px 16px;text-align:center;border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c}
+.wallband::before{content:"";position:absolute;inset:-60px;
+  background-image:url("../assets/logo-cut.png");background-size:150px auto;
+  background-repeat:repeat;opacity:.10;transform:rotate(-8deg);
+  animation:wallDrift 60s linear infinite}
+@keyframes wallDrift{from{background-position:0 0}to{background-position:600px 300px}}
+.wallband .inner{position:relative;z-index:2}
+.wallband h2{font-family:Anton,Impact,sans-serif;color:var(--gold);
+  font-size:clamp(44px,9vw,120px);line-height:.9;text-transform:uppercase;margin:0}
+.wallband h2 .out{color:transparent;-webkit-text-stroke:2px var(--gold)}
+.wallband p{color:#9a9a9a;margin-top:16px;letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+.wallband .btn{margin-top:26px}
+
+/* ---------- Independent-style sticker cluster ---------- */
+.stickers{position:relative;min-height:380px}
+.stickers img{position:absolute;width:170px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));
+  transition:transform .25s}
+.stickers img:hover{transform:scale(1.08) rotate(0deg) !important}
+@media(max-width:700px){.stickers{min-height:280px}.stickers img{width:110px}}
+
+/* ---------- section headings go poster-size ---------- */
+.section .sec-head h2, .about h2, .news h2{
+  font-family:Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+
+/* contrast fixes on dark ground */
+.about h2{color:#fff}
+.news h2{color:#fff}
+.proof .sec-head h2{color:#fff}
+.soon h3{color:var(--gold)}
+#shop .sec-head h2{color:#fff}
+
+/* gold identity everywhere — retire the pink accents */
+.em{color:var(--gold) !important}
+.btn-pink{background:var(--gold) !important;color:#111 !important;border-color:var(--gold) !important}
+.btn-pink:hover{background:#f4d475 !important}
+.spray{color:var(--gold) !important}
+
+/* real crown instead of emoji in the coming-soon card */
+.soon-crown{font-size:0;line-height:0;background:url(../assets/crown-only.png) center/contain no-repeat;
+  height:86px;width:130px;margin:0 auto 10px}
+
+/* keep drop grid dark & loud */
+#shop{background:
+  radial-gradient(1200px 400px at 50% 0%, rgba(230,192,76,.06), transparent 70%), var(--ink)}

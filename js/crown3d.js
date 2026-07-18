@@ -11,7 +11,7 @@
   var canvas = document.getElementById('stage');
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
   } catch (e) {
     document.documentElement.classList.add('no3d');
     return;
@@ -20,11 +20,12 @@
   renderer.outputEncoding = THREE.sRGBEncoding;
 
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0a0a0a);
+  scene.background = null; // transparent canvas -> page type can sit BEHIND the crown
   scene.fog = new THREE.Fog(0x0a0a0a, 8, 16);
 
+  var BASE_Y = 0;  // crown dead-center in frame
   var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-  camera.position.set(0, 0.35, 6.2);
+  camera.position.set(0, BASE_Y + 0.15, 6.2);
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -32,11 +33,15 @@
   var logo = new THREE.Group();
   scene.add(logo);
 
-  var ASPECT = 1029 / 1000;
-  var W = 3.0, H = W / ASPECT;
+  // homepage hero uses the crown alone (big type below supplies the wordmark);
+  // crown.html overrides via data-tex to show the full logo
+  var TEX = canvas.dataset.tex || 'assets/crown-only.png';
+  var CROWN_ONLY = TEX.indexOf('crown-only') >= 0;
+  var ASPECT = CROWN_ONLY ? 673 / 486 : 1029 / 1000;
+  var W = CROWN_ONLY ? 2.55 : 3.0, H = W / ASPECT;
   var LAYERS = 14, DEPTH = 0.12;
 
-  new THREE.TextureLoader().load('assets/logo-cut.png', function (tex) {
+  new THREE.TextureLoader().load(TEX, function (tex) {
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     var geo = new THREE.PlaneGeometry(W, H);
@@ -55,7 +60,7 @@
     }
   });
 
-  logo.position.y = 0.35;
+  logo.position.y = BASE_Y;
 
   // glow pedestal
   var glow = new THREE.Mesh(
@@ -63,7 +68,7 @@
     new THREE.MeshBasicMaterial({ color: 0xe6c04c, transparent: true, opacity: 0.05 })
   );
   glow.rotation.x = -Math.PI / 2;
-  glow.position.y = -1.15;
+  glow.position.y = BASE_Y - 1.5;
   scene.add(glow);
 
   // ---------------- gold dust ----------------
@@ -133,11 +138,11 @@
       tiltX += (0.06 - tiltX) * Math.min(1, dt * 1.5);
     }
     logo.rotation.x = tiltX;
-    if (!reduced) logo.position.y = 0.35 + Math.sin(t * 0.9) * 0.07;
+    if (!reduced) logo.position.y = BASE_Y + Math.sin(t * 0.9) * 0.07;
 
     camera.position.x += ((pointerNX * 0.35) - camera.position.x) * 0.04;
-    camera.position.y += ((0.35 - pointerNY * 0.25) - camera.position.y) * 0.04;
-    camera.lookAt(0, 0.25, 0);
+    camera.position.y += ((BASE_Y + 0.15 - pointerNY * 0.25) - camera.position.y) * 0.04;
+    camera.lookAt(0, BASE_Y - 0.05, 0);
 
     if (!reduced) {
       var p = particles.geometry.attributes.position;

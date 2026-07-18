@@ -3,33 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30THIRTY — Streetwear</title>
-<meta name="description" content="30THIRTY — skate & graffiti-inspired streetwear. Heavyweight tees, hoodies, decks and more.">
+<title>30THIRTY — Earn Your Crown</title>
+<meta name="description" content="30THIRTY — streetwear from Bayamón PR. Heavyweight fits, limited drops. Se gana, no se regala.">
 <meta name="theme-color" content="#0a0a0a">
-<!-- open graph -->
 <meta property="og:title" content="30THIRTY">
-<meta property="og:description" content="Skate & graffiti-inspired streetwear. Wear the crown.">
+<meta property="og:description" content="Earn Your Crown. Drop 001 loading — Bayamón PR.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
+
+<!-- ===================== TICKER ===================== -->
+<div class="ticker" aria-hidden="true"><div class="tk">
+  <span>EARN YOUR CROWN ✦</span><span>DROP 001 LOADING ✦</span><span>BAYAMÓN PR ✦</span><span>SE GANA, NO SE REGALA ✦</span><span>LIMITED RUNS ✦</span>
+  <span>EARN YOUR CROWN ✦</span><span>DROP 001 LOADING ✦</span><span>BAYAMÓN PR ✦</span><span>SE GANA, NO SE REGALA ✦</span><span>LIMITED RUNS ✦</span>
+</div></div>
 
 <!-- ===================== HEADER ===================== -->
 <header>
   <div class="wrap nav">
     <a href="#top" class="logo" id="brandLogo">
-      <!-- logo image loads if assets/logo.png exists; otherwise text mark shows -->
-      <img src="assets/logo.png" alt="30THIRTY" onerror="this.style.display='none';document.getElementById('textMark').style.display='inline-block'">
+      <img src="assets/logo-cut.png" alt="30THIRTY" onerror="this.style.display='none';document.getElementById('textMark').style.display='inline-block'">
       <span class="mark" id="textMark" style="display:none">30<span style="color:#000">THIRTY</span></span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#shop">Shop</a>
       <a href="#about">About</a>
-      <a href="#lookbook">Lookbook</a>
       <a href="crown.html">Crown Room</a>
       <a href="#join">Join</a>
     </nav>
@@ -44,15 +48,19 @@
 
 <span id="top"></span>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="wrap">
-    <p class="kicker">Skate · Graffiti · Streetwear</p>
-    <h1><span class="fill">WEAR</span><br><span class="out">THE CROWN</span></h1>
-    <p class="lede">30THIRTY is built in the street and on the board. Heavyweight fits, spray-can graphics, made to get worn in — not framed.</p>
-    <div class="hero-cta">
+<!-- ===================== 3D HERO — the Crown Room IS the homepage ===================== -->
+<section class="hero3d">
+  <div class="h3d-bottom">
+    <h1 class="h3d-title">30THIRTY</h1>
+  </div>
+  <canvas id="stage"></canvas>
+  <div class="h3d-kicker">EST. BAYAMÓN PR · <span class="jp">アーン・ユア・クラウン</span> · STREETWEAR</div>
+  <div class="h3d-hint" id="hint">drag the crown</div>
+  <div class="h3d-cta">
+    <div class="h3d-sub">Se gana, no se regala · Drop 001 loading</div>
+    <div class="h3d-btns">
       <a href="#join" class="btn btn-primary">Get early access →</a>
-      <a href="crown.html" class="btn btn-ghost">Enter the Crown Room 👑</a>
+      <a href="#shop" class="btn btn-ghost">The drop</a>
     </div>
   </div>
 </section>
@@ -77,31 +85,30 @@
   </div>
 </section>
 
-<!-- ===================== ABOUT ===================== -->
+<!-- ===================== WALLBAND (Spitfire-style crown wallpaper) ===================== -->
+<section class="wallband" aria-label="Earn your crown">
+  <div class="inner">
+    <h2>EARN YOUR<br><span class="out">CROWN</span></h2>
+    <p>Self-made royalty · limited runs · no restocks</p>
+    <a href="crown.html" class="btn btn-primary">Enter the Crown Room 👑</a>
+  </div>
+</section>
+
+<!-- ===================== ABOUT + STICKER SLAPS ===================== -->
 <section class="about section" id="about">
   <div class="wrap">
     <div>
       <h2>Born in the <span class="spray">streets.</span></h2>
-      <p>30THIRTY started with a spray can and a skateboard. No polish, no rules — just the culture we grew up in, printed on heavyweight cotton.</p>
+      <p>30THIRTY started with a spray can and a skateboard in Bayamón. No polish, no rules — just the culture we grew up in, printed on heavyweight cotton.</p>
       <p>Every piece is a limited run. We drop, it sells, we move to the next. You're not buying a shirt — you're claiming the crown.</p>
       <a href="#shop" class="btn btn-primary" style="margin-top:12px">See the drop →</a>
     </div>
-    <div class="look">
-      <div>30</div>
-      <div>THIRTY</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== LOOKBOOK ===================== -->
-<section class="section" id="lookbook">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Look<span class="em">book</span></h2>
-      <p class="sub">Shot in the wild. Swap these tiles for your real campaign photos in <code>assets/</code>.</p>
-    </div>
-    <div class="look" style="grid-template-columns:repeat(4,1fr)">
-      <div>★</div><div>30</div><div>✦</div><div>THIRTY</div>
+    <div class="stickers" aria-hidden="true">
+      <img src="assets/logo-cut.png" alt="" style="top:4%;  left:6%;  transform:rotate(-14deg)">
+      <img src="assets/logo-cut.png" alt="" style="top:26%; left:44%; transform:rotate(9deg); width:210px">
+      <img src="assets/logo-cut.png" alt="" style="top:56%; left:6%;  transform:rotate(6deg)">
+      <img src="assets/logo-cut.png" alt="" style="top:66%; left:52%; transform:rotate(-8deg); width:140px">
+      <img src="assets/logo-cut.png" alt="" style="top:-4%; left:58%; transform:rotate(18deg); width:120px">
     </div>
   </div>
 </section>
@@ -148,12 +155,12 @@
   <div class="wrap">
     <div class="foot">
       <div class="logo">
-        <img src="assets/logo.png" alt="30THIRTY" style="height:40px" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+        <img src="assets/logo-cut.png" alt="30THIRTY" style="height:44px" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
         <span class="mark" style="display:none">30<span style="color:#000">THIRTY</span></span>
       </div>
       <div class="socials" id="socialLinks"></div>
     </div>
-    <p class="copy">© <span id="year"></span> 30THIRTY. All rights reserved. · Wear the crown.</p>
+    <p class="copy">© <span id="year"></span> 30THIRTY. All rights reserved. · Se gana, no se regala.</p>
   </div>
 </footer>
 
@@ -176,5 +183,7 @@
 
 <script src="js/products.js"></script>
 <script src="js/app.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/crown3d.js"></script>
 </body>
 </html>
