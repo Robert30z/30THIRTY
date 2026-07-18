@@ -24,9 +24,9 @@
 /* big title lives BEHIND the crown (SLS poster layering) */
 .h3d-bottom{position:absolute;left:0;right:0;bottom:96px;z-index:1;text-align:center;
   padding:0 8px;pointer-events:none}
-.h3d-title{font-family:Anton,Impact,sans-serif;color:var(--gold);
+.h3d-title{font-family:Anton,Impact,sans-serif;color:#fff;
   font-size:clamp(64px,17vw,240px);line-height:.85;letter-spacing:.01em;margin:0;
-  text-shadow:0 0 80px rgba(230,192,76,.28)}
+  text-shadow:0 0 80px rgba(255,255,255,.22)}
 /* sub + buttons in front, at the very bottom */
 .h3d-cta{position:absolute;left:0;right:0;bottom:0;z-index:4;text-align:center;
   padding:0 16px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
