@@ -42,6 +42,8 @@
   var LAYERS = 14, DEPTH = 0.12;
 
   new THREE.TextureLoader().load(TEX, function (tex) {
+    // la foto fija se quita solo cuando la corona 3D ya cargo
+    if (canvas.dataset.caja) document.documentElement.classList.add('con3d');
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     var geo = new THREE.PlaneGeometry(W, H);
@@ -111,13 +113,21 @@
     tiltX = THREE.MathUtils.clamp(tiltX + dy * 0.004, -0.45, 0.45);
     velY = dx * 0.35; // fling
   });
-  window.addEventListener('pointerup', function () {
-    dragging = false; canvas.classList.remove('dragging');
-  });
+  function soltar() { dragging = false; canvas.classList.remove('dragging'); }
+  window.addEventListener('pointerup', soltar);
+  window.addEventListener('pointercancel', soltar);
 
   // ---------------- resize / loop ----------------
+  // data-caja: la corona vive dentro de una seccion y se apaga cuando no se ve
+  var caja = !!canvas.dataset.caja, visible = true, corriendo = false;
+  if (caja && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !corriendo) { corriendo = true; clock.getDelta(); requestAnimationFrame(tick); }
+    }).observe(canvas);
+  }
   function resize() {
-    var w = window.innerWidth, h = window.innerHeight;
+    var w = caja ? canvas.clientWidth : window.innerWidth, h = caja ? canvas.clientHeight : window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -157,7 +167,8 @@
     }
 
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+    if (visible) requestAnimationFrame(tick); else corriendo = false;
   }
+  corriendo = true;
   requestAnimationFrame(tick);
 })();

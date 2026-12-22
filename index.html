@@ -1,189 +1,243 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-PR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30THIRTY — Earn Your Crown</title>
-<meta name="description" content="30THIRTY — streetwear from Bayamón PR. Heavyweight fits, limited drops. Se gana, no se regala.">
-<meta name="theme-color" content="#0a0a0a">
-<meta property="og:title" content="30THIRTY">
-<meta property="og:description" content="Earn Your Crown. Drop 001 loading — Bayamón PR.">
+<title>30THIRTY | Earn Your Crown</title>
+<meta name="description" content="30THIRTY, ropa de calle de Bayamón, Puerto Rico. Drop 001: Crown Work, en camino. Entra en la lista y entérate primero.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://robert30z.github.io/30THIRTY/">
+<meta property="og:locale" content="es_PR">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="30THIRTY">
+<meta property="og:url" content="https://robert30z.github.io/30THIRTY/">
+<meta property="og:title" content="30THIRTY | Earn Your Crown">
+<meta property="og:description" content="La corona se gana. Ropa de calle de Bayamón, Puerto Rico. Drop 001 en camino.">
+<meta property="og:image" content="https://robert30z.github.io/30THIRTY/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Earn Your Crown, 30THIRTY, Bayamón, Puerto Rico">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/v2.css">
+<link rel="preload" href="fuentes/league.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'League';src:url('fuentes/league.woff2') format('woff2-variations');font-weight:400;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'Schib';src:url('fuentes/schib.woff2') format('woff2-variations');font-weight:400 900;font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--negro:#0B0B0B;--carbon:#1B1B1B;--crema:#E9E0CC;--blanco:#F5F3EE;--gris:#ABA598;--oro:#C99A35;--tinta:#14120E;--tinta-m:#575042}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--negro);color:var(--blanco);font:18px/1.6 'Schib',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'League',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+main:focus{outline:0}
+:focus-visible{outline:3px solid var(--blanco);outline-offset:4px}
+.salto{position:absolute;left:-9999px;top:0;z-index:60;background:var(--blanco);color:var(--negro);padding:14px 20px}
+.salto:focus{left:0}
+section{scroll-margin-top:0}
+
+/* grano de pelicula */
+body::after{content:'';position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* el subtitulo: la firma de la pagina */
+.sub{font-weight:600;font-size:clamp(18px,1.9vw,27px);line-height:1.35;text-align:center;text-wrap:balance;color:var(--blanco);text-shadow:0 0 3px #000,0 1px 12px rgba(0,0,0,.85)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;background:var(--crema);color:var(--tinta);font:700 17px/1.2 'Schib',sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--blanco)}
+.btn:active{transform:translateY(1px)}
+
+/* cabeza */
+.cabeza{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(20px,3vw,48px)}
+.cabeza img{width:78px;height:auto}
+.cabeza .btn{min-height:46px;padding:8px 20px;font-size:16px}
+
+/* apertura: tres cuadros de la misma pelicula */
+.abre{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:#000}
+.cuadros{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cuadros div{overflow:hidden}
+.cuadros img{width:100%;height:100%;object-fit:cover;animation:lente 9s cubic-bezier(.2,.6,.2,1) both}
+.cuadros div:nth-child(2) img{object-position:6% 50%}
+@keyframes lente{from{transform:scale(1.09)}to{transform:scale(1)}}
+.abre::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 42%,rgba(0,0,0,.9))}
+.abre-t{position:absolute;z-index:2;left:0;right:0;bottom:clamp(26px,4.5vh,52px);padding:0 clamp(20px,3vw,48px)}
+.abre h1{font-size:min(17.7vw,52svh);text-align:center;white-space:nowrap;color:var(--crema)}
+.abre .sub{margin-top:clamp(12px,2vh,24px)}
+@media(max-width:759px){
+  .cuadros{grid-template-columns:1fr}.cuadros div:not(:nth-child(3)){display:none}.cuadros img{object-position:44% 0}
+  .abre h1{font-size:min(33vw,24svh);white-space:normal;text-align:left;line-height:.82}
+  .abre h1 span{display:block}
+  .abre .sub{text-align:left}
+}
+
+/* quien es */
+.quien{padding:clamp(96px,13vw,200px) clamp(20px,3vw,48px)}
+.quien-in{max-width:1360px;margin:0 auto}
+.quien h2{font-size:clamp(50px,8.4vw,138px);color:var(--crema);text-wrap:balance}
+.quien .sub{text-align:left;margin-top:26px;text-shadow:none}
+.quien .txt{color:var(--gris);max-width:58ch;margin:clamp(40px,5vw,72px) 0 0 auto;font-size:19px}
+
+/* escenas: cada una tapa a la anterior, como un corte */
+.escena{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--negro);display:grid;grid-template-columns:auto 1fr}
+.escena img{height:100%;width:auto;aspect-ratio:4/5;object-fit:cover}
+.escena h3{align-self:center;padding:0 clamp(20px,4vw,72px) 8vh;font-size:min(15vw,34svh);color:var(--crema)}
+.escena .sub{position:absolute;left:0;right:0;bottom:6svh;padding:0 24px}
+.escena.der{grid-template-columns:1fr auto}
+.escena.der img{order:2}
+.escena.der h3{text-align:right}
+@media(max-width:899px),(max-aspect-ratio:11/10){
+  .escena,.escena.der{display:block}
+  .escena img{position:absolute;inset:0;width:100%;height:100%}
+  .escena::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.88))}
+  .escena h3,.escena.der h3{position:absolute;z-index:2;left:0;right:0;bottom:calc(6svh + 82px);padding:0 20px;text-align:left;font-size:min(27vw,21svh)}
+  .escena.tag img{height:60svh}
+  .escena .sub{z-index:2;text-align:left;padding:0 20px;min-height:54px}
+}
+
+/* drop */
+.drop{position:relative;background:var(--crema);color:var(--tinta);padding:clamp(84px,10vw,150px) clamp(20px,3vw,48px)}
+.drop :focus-visible{outline-color:var(--tinta)}
+.drop-in{max-width:1360px;margin:0 auto}
+.drop h2{font-size:clamp(66px,12vw,196px)}
+.drop .intro{max-width:52ch;margin-top:22px;color:var(--tinta-m);font-size:19px}
+.piezas{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;margin-top:48px}
+@media(min-width:900px){.piezas{grid-template-columns:repeat(4,1fr);gap:20px}}
+.piezas img{width:100%;height:auto;mix-blend-mode:multiply}
+.piezas h3{font-size:clamp(25px,2.4vw,36px);line-height:1}
+.piezas p{color:var(--tinta-m);font-size:16px;line-height:1.45;margin-top:6px}
+
+/* corona */
+.corona{position:relative;height:min(100svh,920px);min-height:560px;overflow:hidden;background:var(--negro)}
+.corona h2{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:min(39vw,86svh);color:var(--carbon);white-space:nowrap}
+.corona canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.corona canvas.dragging{cursor:grabbing}
+.corona .quieta{position:absolute;left:50%;top:50%;width:min(62vw,470px);height:auto;transform:translate(-50%,-50%)}
+.con3d .corona .quieta{display:none}
+.corona .sub{position:absolute;left:0;right:0;bottom:6svh;padding:0 24px;pointer-events:none}
+
+/* lista */
+.lista{padding:clamp(90px,11vw,170px) clamp(20px,3vw,48px);background:var(--carbon)}
+.lista-in{max-width:1360px;margin:0 auto;display:grid;gap:44px}
+@media(min-width:900px){.lista-in{grid-template-columns:1.2fr .8fr;gap:80px;align-items:end}}
+.lista h2{font-size:clamp(64px,10.4vw,168px);color:var(--crema)}
+.lista label{display:block;font-weight:600;margin-bottom:8px}
+.lista input[type=email]{width:100%;min-height:56px;padding:12px 16px;border:2px solid #8B857A;border-radius:0;background:var(--negro);color:var(--blanco);font:inherit}
+.lista input::placeholder{color:var(--gris);opacity:1}
+.lista .btn{width:100%;margin-top:12px}
+.lista small{display:block;margin-top:14px;font-size:15px;color:var(--gris)}
+.ok{font-size:22px;font-weight:600;color:var(--crema)}
+[hidden]{display:none!important}
+
+footer{padding:44px clamp(20px,3vw,48px) 52px;color:var(--gris);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
+footer p{max-width:64ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cuadros img{animation:none}.btn{transition:none}}
+</style>
 </head>
 <body>
-
-<!-- ===================== TICKER ===================== -->
-<div class="ticker" aria-hidden="true"><div class="tk">
-  <span>EARN YOUR CROWN ✦</span><span>DROP 001 LOADING ✦</span><span>BAYAMÓN PR ✦</span><span>SE GANA, NO SE REGALA ✦</span><span>LIMITED RUNS ✦</span>
-  <span>EARN YOUR CROWN ✦</span><span>DROP 001 LOADING ✦</span><span>BAYAMÓN PR ✦</span><span>SE GANA, NO SE REGALA ✦</span><span>LIMITED RUNS ✦</span>
-</div></div>
-
-<!-- ===================== HEADER ===================== -->
-<header>
-  <div class="wrap nav">
-    <a href="#top" class="logo" id="brandLogo">
-      <img src="assets/logo-cut.png" alt="30THIRTY" onerror="this.style.display='none';document.getElementById('textMark').style.display='inline-block'">
-      <span class="mark" id="textMark" style="display:none">30<span style="color:#000">THIRTY</span></span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
-      <a href="crown.html">Crown Room</a>
-      <a href="#join">Join</a>
-    </nav>
-    <div class="nav-right">
-      <button class="cart-btn" id="cartOpen" aria-label="Open cart">
-        🛒<span class="cart-count" id="cartCount" style="display:none">0</span>
-      </button>
-      <button class="burger" id="burger" aria-label="Menu">☰</button>
-    </div>
-  </div>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="cabeza">
+  <a href="#contenido" aria-label="30THIRTY, inicio"><img src="assets/logo-cut.png" width="1029" height="1000" alt=""></a>
+  <a class="btn" href="#lista">Entrar en la lista</a>
 </header>
 
-<span id="top"></span>
+<main id="contenido" tabindex="-1">
 
-<!-- ===================== 3D HERO — the Crown Room IS the homepage ===================== -->
-<section class="hero3d">
-  <div class="h3d-bottom">
-    <h1 class="h3d-title">30THIRTY</h1>
+<section class="abre" aria-labelledby="titulo">
+  <div class="cuadros" aria-hidden="true">
+    <div><img src="img/esquina.webp" width="1122" height="1402" alt=""></div>
+    <div><img src="img/carro.webp" width="1122" height="1402" alt="" fetchpriority="high"></div>
+    <div><img src="img/taller.webp" width="1122" height="1402" alt=""></div>
   </div>
-  <canvas id="stage"></canvas>
-  <div class="h3d-kicker">EST. BAYAMÓN PR · <span class="jp">アーン・ユア・クラウン</span> · STREETWEAR</div>
-  <div class="h3d-hint" id="hint">drag the crown</div>
-  <div class="h3d-cta">
-    <div class="h3d-sub">Se gana, no se regala · Drop 001 loading</div>
-    <div class="h3d-btns">
-      <a href="#join" class="btn btn-primary">Get early access →</a>
-      <a href="#shop" class="btn btn-ghost">The drop</a>
-    </div>
+  <div class="abre-t">
+    <h1 id="titulo" lang="en"><span>Earn </span><span>your </span><span>crown</span></h1>
+    <p class="sub">La corona se gana.</p>
   </div>
 </section>
 
-<!-- marquee -->
-<div class="tape" aria-hidden="true">
-  <div class="track">
-    <span>DROP 001 LOADING</span><span>COMING SOON</span><span>LIMITED RUNS</span>
-    <span>WEAR THE CROWN</span><span>DROP 001 LOADING</span><span>COMING SOON</span>
-    <span>LIMITED RUNS</span><span>WEAR THE CROWN</span>
+<section class="quien" aria-labelledby="t-quien">
+  <div class="quien-in">
+    <h2 id="t-quien" lang="en">For the ones who show up when nobody is watching</h2>
+    <p class="sub">Para los que llegan aunque nadie esté mirando.</p>
+    <p class="txt">30THIRTY es ropa de calle de Bayamón para el que se levanta, resuelve y sigue: el mecánico, el barbero, el que entrena antes de ir a trabajar. El nombre marca una edad. Lo que uno construye después es lo que cuenta.</p>
   </div>
+</section>
+
+<div class="pelicula">
+  <section class="escena">
+    <img src="img/hueso.webp" width="1122" height="1402" loading="lazy" alt="Camisa color hueso con la palabra Pressure colgada al sol en una verja">
+    <h3 lang="en">Pressure.</h3>
+    <p class="sub">La presión no es el enemigo. Ahí es que uno se hace.</p>
+  </section>
+  <section class="escena der">
+    <img src="img/espalda.webp" width="1122" height="1402" loading="lazy" alt="Camisa negra colgada con Earn Your Crown y la corona dorada en la espalda">
+    <h3 lang="en">Crown work.</h3>
+    <p class="sub">El trabajo no lo ve nadie. La corona sí.</p>
+  </section>
+  <section class="escena tag">
+    <img src="img/etiqueta.webp" width="1254" height="1254" loading="lazy" alt="Etiqueta tejida del cuello con la corona dorada y el nombre 30THIRTY">
+    <h3 lang="en">Move with purpose.</h3>
+    <p class="sub">Muévete con propósito.</p>
+  </section>
 </div>
 
-<!-- ===================== SHOP ===================== -->
-<section class="section" id="shop">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>The <span class="em">Drop</span></h2>
-      <p class="sub">Limited runs. When it's gone, it's gone. Pick your size and cop.</p>
-    </div>
-    <div class="grid" id="productGrid"><!-- products injected by js --></div>
+<section class="drop" id="drop" aria-labelledby="t-drop">
+  <div class="drop-in">
+    <h2 id="t-drop">Drop 001</h2>
+    <p class="intro">Se llama Crown Work y se está trabajando. Estos son los diseños que hay en la mesa. Todavía no están a la venta y pueden cambiar.</p>
+    <ul class="piezas">
+      <li><img src="img/t-frente.webp" width="900" height="900" loading="lazy" alt="Camisa negra de frente con corona dorada pequeña al pecho"><h3>Corona al pecho</h3><p>Chiquita, en oro.</p></li>
+      <li><img src="img/t-espalda.webp" width="900" height="900" loading="lazy" alt="Camisa negra de espalda con Thirty en arco"><h3>Thirty en arco</h3><p>La espalda de la corona al pecho.</p></li>
+      <li><img src="img/t-work.webp" width="900" height="900" loading="lazy" alt="Camisa negra de espalda con Crown Work y la corona dorada"><h3>Crown Work</h3><p>Espalda, letra blanca y corona.</p></li>
+      <li><img src="img/t-quote.webp" width="900" height="900" loading="lazy" alt="Camisa hueso con la frase The crown is earned, not given"><h3>La frase</h3><p>Color hueso, letra pequeña.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ===================== WALLBAND (Spitfire-style crown wallpaper) ===================== -->
-<section class="wallband" aria-label="Earn your crown">
-  <div class="inner">
-    <h2>EARN YOUR<br><span class="out">CROWN</span></h2>
-    <p>Self-made royalty · limited runs · no restocks</p>
-    <a href="crown.html" class="btn btn-primary">Enter the Crown Room 👑</a>
-  </div>
+<section class="corona" id="corona" aria-label="La corona de 30THIRTY en 3D">
+  <h2 aria-hidden="true">Thirty</h2>
+  <img class="quieta" src="assets/crown-only.png" width="673" height="486" loading="lazy" alt="Corona dorada de 30THIRTY">
+  <canvas id="stage" data-caja="1" aria-hidden="true"></canvas>
+  <p class="sub">Dale la vuelta con el dedo.</p>
 </section>
 
-<!-- ===================== ABOUT + STICKER SLAPS ===================== -->
-<section class="about section" id="about">
-  <div class="wrap">
+<section class="lista" id="lista" aria-labelledby="t-lista">
+  <div class="lista-in">
+    <h2 id="t-lista">Entérate primero</h2>
     <div>
-      <h2>Born in the <span class="spray">streets.</span></h2>
-      <p>30THIRTY started with a spray can and a skateboard in Bayamón. No polish, no rules — just the culture we grew up in, printed on heavyweight cotton.</p>
-      <p>Every piece is a limited run. We drop, it sells, we move to the next. You're not buying a shirt — you're claiming the crown.</p>
-      <a href="#shop" class="btn btn-primary" style="margin-top:12px">See the drop →</a>
-    </div>
-    <div class="stickers" aria-hidden="true">
-      <img src="assets/logo-cut.png" alt="" style="top:4%;  left:6%;  transform:rotate(-14deg)">
-      <img src="assets/logo-cut.png" alt="" style="top:26%; left:44%; transform:rotate(9deg); width:210px">
-      <img src="assets/logo-cut.png" alt="" style="top:56%; left:6%;  transform:rotate(6deg)">
-      <img src="assets/logo-cut.png" alt="" style="top:66%; left:52%; transform:rotate(-8deg); width:140px">
-      <img src="assets/logo-cut.png" alt="" style="top:-4%; left:58%; transform:rotate(18deg); width:120px">
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SOCIAL PROOF ===================== -->
-<section class="section proof" id="proof">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Word on the <span class="em">street</span></h2>
-      <p class="sub">Placeholder quotes — swap for real customer hype after Drop 001 (edit in index.html).</p>
-    </div>
-    <div class="proof-grid">
-      <figure class="quote">
-        <blockquote>“Heavyweight, boxy, and the crown hits different in person. Only tee I reach for now.”</blockquote>
-        <figcaption>— early supporter</figcaption>
-      </figure>
-      <figure class="quote">
-        <blockquote>“30THIRTY feels like the culture — not a logo slapped on a blank. Real ones know.”</blockquote>
-        <figcaption>— the movement</figcaption>
-      </figure>
-      <figure class="quote">
-        <blockquote>“‘Earn Your Crown’ isn't a slogan, it's the whole energy. Day-one till it's over.”</blockquote>
-        <figcaption>— day-one</figcaption>
-      </figure>
+      <p class="ok" id="gracias" role="status" hidden>Ya estás en la lista. Te escribimos cuando salga el Drop 001.</p>
+      <form id="forma" action="https://formsubmit.co/support@outrankpr.com" method="POST">
+        <input type="hidden" name="_subject" value="30THIRTY: alguien nuevo en la lista del Drop 001">
+        <input type="hidden" name="_next" value="https://robert30z.github.io/30THIRTY/?lista=si#lista">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="correo">Tu correo</label>
+        <input id="correo" name="email" type="email" required autocomplete="email" placeholder="nombre@correo.com">
+        <button class="btn" type="submit">Entrar en la lista</button>
+        <small>Un correo cuando salga el Drop 001. Nada más.</small>
+      </form>
     </div>
   </div>
 </section>
+</main>
 
-<!-- ===================== NEWSLETTER ===================== -->
-<section class="section news" id="join">
-  <div class="wrap">
-    <h2>Don't miss the next drop</h2>
-    <p>Drops sell out fast. Get first access + early codes.</p>
-    <form id="signup" novalidate>
-      <input type="email" id="signupEmail" placeholder="your@email.com" autocomplete="email" required>
-      <button class="btn btn-pink" type="submit">Join the list</button>
-    </form>
-    <p class="form-msg" id="signupMsg" role="status" aria-live="polite"></p>
-  </div>
-</section>
-
-<!-- ===================== FOOTER ===================== -->
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="logo">
-        <img src="assets/logo-cut.png" alt="30THIRTY" style="height:44px" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
-        <span class="mark" style="display:none">30<span style="color:#000">THIRTY</span></span>
-      </div>
-      <div class="socials" id="socialLinks"></div>
-    </div>
-    <p class="copy">© <span id="year"></span> 30THIRTY. All rights reserved. · Se gana, no se regala.</p>
-  </div>
+  <p>© <span id="anio">2026</span> 30THIRTY. Bayamón, Puerto Rico.</p>
+  <p>Las fotos y las camisas de esta página son imágenes de concepto hechas con inteligencia artificial. La ropa todavía no se ha producido.</p>
 </footer>
 
-<!-- ===================== CART DRAWER ===================== -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Shopping cart">
-  <div class="drawer-head">
-    <h3>Your Bag</h3>
-    <button id="cartClose" aria-label="Close">×</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="drawer-foot">
-    <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
-    <button class="btn btn-primary" id="checkoutBtn">Checkout →</button>
-    <p class="note">Secure checkout via Stripe. Shipping calculated at checkout.</p>
-  </div>
-</aside>
-
-<div class="toast" id="toast"></div>
-
-<script src="js/products.js"></script>
-<script src="js/app.js"></script>
-<script src="js/three.min.js"></script>
-<script src="js/crown3d.js"></script>
+<script>
+(function(){
+  document.getElementById('anio').textContent=new Date().getFullYear();
+  if(/[?&]lista=si/.test(location.search)){document.getElementById('gracias').hidden=false;document.getElementById('forma').hidden=true}
+  /* la corona 3D pesa: se baja solo cuando se va acercando */
+  var c=document.getElementById('corona');
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting)return;io.disconnect();
+    var pon=function(src,y){var s=document.createElement('script');s.src=src;s.onload=y;document.body.appendChild(s)};
+    pon('js/three.min.js',function(){pon('js/crown3d.js')});
+  },{rootMargin:'900px 0px'});
+  io.observe(c);
+})();
+</script>
 </body>
 </html>
